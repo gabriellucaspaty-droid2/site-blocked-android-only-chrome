@@ -1,0 +1,407 @@
+
+<!doctype html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+    content="initial-scale=1, minimum-scale=1, width=device-width">
+<title>Site blocked</title>
+<style>/* Copyright 2017 The Chromium Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file. */
+
+a {
+  color: var(--link-color);
+}
+
+body {
+  --background-color: #fff;
+  --error-code-color: var(--google-gray-700);
+  --google-blue-50: rgb(232, 240, 254);
+  --google-blue-100: rgb(210, 227, 252);
+  --google-blue-300: rgb(138, 180, 248);
+  --google-blue-600: rgb(26, 115, 232);
+  --google-blue-700: rgb(25, 103, 210);
+  --google-gray-100: rgb(241, 243, 244);
+  --google-gray-300: rgb(218, 220, 224);
+  --google-gray-500: rgb(154, 160, 166);
+  --google-gray-50: rgb(248, 249, 250);
+  --google-gray-600: rgb(128, 134, 139);
+  --google-gray-700: rgb(95, 99, 104);
+  --google-gray-800: rgb(60, 64, 67);
+  --google-gray-900: rgb(32, 33, 36);
+  --heading-color: var(--google-gray-900);
+  --link-color: rgb(88, 88, 88);
+  --primary-button-fill-color-active: var(--google-blue-700);
+  --primary-button-fill-color: var(--google-blue-600);
+  --primary-button-text-color: #fff;
+  --quiet-background-color: rgb(247, 247, 247);
+  --secondary-button-border-color: var(--google-gray-500);
+  --secondary-button-fill-color: #fff;
+  --secondary-button-hover-border-color: var(--google-gray-600);
+  --secondary-button-hover-fill-color: var(--google-gray-50);
+  --secondary-button-text-color: var(--google-gray-700);
+  --small-link-color: var(--google-gray-700);
+  --text-color: var(--google-gray-700);
+  background: var(--background-color);
+  color: var(--text-color);
+  word-wrap: break-word;
+}
+
+.nav-wrapper .secondary-button {
+  background: var(--secondary-button-fill-color);
+  border: 1px solid var(--secondary-button-border-color);
+  color: var(--secondary-button-text-color);
+  float: none;
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 125%;
+}
+
+.icon {
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    --background-color: var(--google-gray-900);
+    --error-code-color: var(--google-gray-500);
+    --heading-color: var(--google-gray-500);
+    --link-color: var(--google-blue-300);
+    --primary-button-fill-color-active: rgb(129, 162, 208);
+    --primary-button-fill-color: var(--google-blue-300);
+    --primary-button-text-color: var(--google-gray-900);
+    --quiet-background-color: var(--background-color);
+    --secondary-button-border-color: var(--google-gray-700);
+    --secondary-button-fill-color: var(--google-gray-900);
+    --secondary-button-hover-fill-color: rgb(48, 51, 57);
+    --secondary-button-text-color: var(--google-blue-300);
+    --small-link-color: var(--google-blue-300);
+    --text-color: var(--google-gray-500);
+  }
+}
+</style>
+<!-- This is simplified version of v3 interstitial which reuses the styling -->
+<style>/* Copyright 2025 The Chromium Authors
+   Use of this source code is governed by a BSD-style license that can be
+   found in the LICENSE file. */
+
+body {
+  --custodian-name-color: #333333;
+  --custodian-email-color: #5f6368;
+  --paragraph-color: var(--google-gray-700);
+  font-family: 'Roboto', sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  background: var(--primary-button-fill-color);
+  border: 0;
+  border-radius: 20px;
+  box-sizing: border-box;
+  color: var(--primary-button-text-color);
+  cursor: pointer;
+  font-size: 0.875em;
+  font-weight: 500;
+  margin: 0;
+  padding: 8px 16px;
+  transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+button:active {
+  background: var(--primary-button-fill-color-active);
+}
+
+[dir='rtl'] button {
+  float: left;
+}
+
+h1 {
+  color: var(--heading-color);
+  font-size: 1.6em;
+  font-weight: normal;
+  margin: 0 0 16px;
+}
+
+p {
+  color: var(--paragraph-color);
+  font-size: 1em;
+  line-height: 1.6em;
+  margin-bottom: 0;
+}
+
+.message-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.illustration {
+  display: inline;
+  width: 120px;
+}
+
+.frame-blocked {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 14vh auto 0;
+  max-width: 600px;
+  overflow: visible;
+  width: 100%;
+}
+
+#main-message {
+  margin-top: 24px;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin: 51px 0;
+}
+
+.go-back-button {
+  float: right;
+  margin-left: 24px;
+}
+
+#custodians-information {
+  margin-top: 0;
+}
+
+.custodian-information {
+  clear: both;
+  display: flex;
+  margin-top: 24px;
+}
+
+.avatar-img {
+  border: none;
+  border-radius: 50%;
+  content: image-set(url(data:image/png;base64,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) 1x,
+      url(data:image/png;base64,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) 2x);
+  float: left;
+  height: 40px;
+  margin-inline-end: 12px;
+  user-select: none;
+  width: 40px;
+}
+
+.custodian-contact {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.custodian-name {
+  color: var(--custodian-name-color);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.custodian-email {
+  color: var(--custodian-email-color);
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  height: 100%;
+  justify-content: center;
+}
+
+.secondary-button {
+  background: var(--background-color);
+  color: var(--google-blue-600);
+  order: 2
+}
+
+.secondary-button:active {
+  background: var(--secondary-button-hover-fill-color);
+}
+
+.primary-button {
+  margin-inline-start: 16px;
+}
+
+/* Remove focus-visible outline for the top level div, which are force focused
+for screen readers. The screen readers will also have their own styling. */
+.frame-blocked:focus-visible {
+  outline: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.supervised-user-block {
+    --custodian-email-color: var(--google-gray-500);
+    --custodian-name-color: var(--google-gray-500);
+    --paragraph-color: var(--google-gray-500);
+  }
+
+  .secondary-button {
+    color: var(--google-blue-300);
+  }
+}
+
+@media (max-width: 700px) {
+  .frame-blocked {
+    padding: 0 10%;
+  }
+}
+
+/* Narrow breakpoint, primarily targeting phones in portrait mode, and
+iframes. */
+@media (max-width: 480px) {
+  html,
+  body,
+  .frame-blocked {
+    height: 100%;
+  }
+
+  body {
+    padding: 0;
+    margin: auto;
+  }
+
+  button,
+  [dir='rtl'] button {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: .933em;
+  }
+
+  .primary-button {
+    margin: 0 0 8px 0;
+  }
+
+  .secondary-button {
+    border: none;
+    margin: 0;
+  }
+
+  .frame-blocked {
+    margin-top: 0;
+    padding: 0 32px;
+  }
+
+  .message-container {
+    margin-top: 10vh;
+  }
+
+  #custodians-information {
+    margin-top: 8px;
+  }
+
+  .custodian-information {
+    margin-top: 8px;
+  }
+
+  .avatar-img {
+    height: 32px;
+    width: 32px;
+  }
+
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: auto 0 28px;
+    padding: 16px 0;
+  }
+
+  .go-back-button {
+    margin-left: 4px;
+  }
+}
+
+/* Short version for landscape mode on mobile. */
+@media (min-height: 301px) and (max-height: 400px) and (min-width:481px) {
+  .frame-blocked {
+    margin-top: 6vh;
+  }
+
+  #main-message {
+    margin-top: 6px;
+  }
+
+  .button-container {
+    margin: 8vh 0;
+  }
+}
+
+/* Short version, primarily targeting iframes. */
+@media (max-height: 300px) {
+  #error-page-illustration,
+  #waiting-for-approval-illustration,
+  #custodians-information {
+    display: none;
+  }
+
+  .message-container {
+    margin-top: 0;
+  }
+
+  .button-container {
+    margin: 8vh 0;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 480px) {
+  .frame-blocked {
+    background-color: initial;
+  }
+}
+</style>
+
+
+  <script>// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+function $(id){return document.body.querySelector(`#${id}`)}function initialize(){$("back-button").onclick=function(event){supervisedUserErrorPageController.goBack()};$("learn-more-button").onclick=function(event){supervisedUserErrorPageController.learnMore()};$("frame-blocked").focus()}document.addEventListener("DOMContentLoaded",initialize);</script>
+
+</head>
+<body class="supervised-user-block" >
+<div class="frame-blocked" id="frame-blocked" tabindex="-1">
+  <div class="message-container">
+    <picture id="error-page-illustration">
+      <source
+        srcset="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjI0IiBoZWlnaHQ9IjIyNCIgdmlld0JveD0iMCAwIDIyNCAyMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik00MC45NjYgMTc2LjE2MUM5LjIxMDI1IDE1My45MDMgOC42MDEzNCAxMDcuODg5IDI4LjIyNTEgNzkuNzEzQzQ3Ljg0ODkgNTEuNTQ1MSA4OC4zMDY3IDQwLjYyODYgMTIwLjA2MiA2Mi44OTQxQzE1MS44MTggODUuMTUxOSAxNjIuODQ4IDEyNy40NTggMTQzLjIyNCAxNTUuNjM0QzEyMy42IDE4My44MDkgNzIuNzE0IDE5OC40MjYgNDAuOTY2IDE3Ni4xNjhWMTc2LjE2MVoiIGZpbGw9IiM0NDQ3NDYiLz4KPHBhdGggZD0iTTE2NyAxNjhDMTc2Ljk0MSAxNjggMTg1IDE2MC4xNjUgMTg1IDE1MC41QzE4NSAxNDAuODM1IDE3Ni45NDEgMTMzIDE2NyAxMzNDMTU3LjA1OSAxMzMgMTQ5IDE0MC44MzUgMTQ5IDE1MC41QzE0OSAxNjAuMTY1IDE1Ny4wNTkgMTY4IDE2NyAxNjhaIiBmaWxsPSIjNDQ0NzQ2Ii8+CjxwYXRoIGQ9Ik0xMDguMjc1IDY2Qzc4LjI5OTYgNjYgNTQgOTAuMjk5NiA1NCAxMjAuMjc1QzU0IDE1MC4yNTEgNzguMjk5NiAxNzQuNTUxIDEwOC4yNzUgMTc0LjU1MUMxMzguMjUxIDE3NC41NTEgMTYyLjU1MSAxNTAuMjUxIDE2Mi41NTEgMTIwLjI3NUMxNjIuNTUxIDkwLjI5OTYgMTM4LjI1MSA2NiAxMDguMjc1IDY2Wk0xMDguMjc1IDg1LjUzNDZDMTE0LjM1IDg1LjUzNDYgMTIwLjA2NSA4Ny4xMTAzIDEyNS4wMzggODkuODQ0TDc3Ljg2MyAxMzcuMDE5Qzc1LjExMDMgMTMyLjA0NiA3My41NTM2IDEyNi4zMzEgNzMuNTUzNiAxMjAuMjU2QzczLjU1MzYgMTAxLjA4MyA4OS4xMDE1IDg1LjUzNDYgMTA4LjI3NSA4NS41MzQ2Wk0xMDguMjc1IDE1NC45NzhDMTAyLjIwMSAxNTQuOTc4IDk2LjQ4NjMgMTUzLjQwMyA5MS41MTI1IDE1MC42NjlMMTM4LjY4OCAxMDMuNDk0QzE0MS40NDEgMTA4LjQ2NyAxNDIuOTk3IDExNC4xODIgMTQyLjk5NyAxMjAuMjU2QzE0Mi45OTcgMTM5LjQzIDEyNy40NDkgMTU0Ljk3OCAxMDguMjc1IDE1NC45NzhaIiBmaWxsPSIjNEM4REY2Ii8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTMuNjUgMTIwLjI3NUM1My42NSA5MC4xMDYzIDc4LjEwNjMgNjUuNjUgMTA4LjI3NSA2NS42NUMxMzguNDQ1IDY1LjY1IDE2Mi45MDEgOTAuMTA2MyAxNjIuOTAxIDEyMC4yNzVDMTYyLjkwMSAxNTAuNDQ1IDEzOC40NDUgMTc0LjkwMSAxMDguMjc1IDE3NC45MDFDNzguMTA2MyAxNzQuOTAxIDUzLjY1IDE1MC40NDUgNTMuNjUgMTIwLjI3NVpNMTA4LjI3NSA2Ni4zNUM3OC40OTI5IDY2LjM1IDU0LjM1IDkwLjQ5MjkgNTQuMzUgMTIwLjI3NUM1NC4zNSAxNTAuMDU4IDc4LjQ5MjkgMTc0LjIwMSAxMDguMjc1IDE3NC4yMDFDMTM4LjA1OCAxNzQuMjAxIDE2Mi4yMDEgMTUwLjA1OCAxNjIuMjAxIDEyMC4yNzVDMTYyLjIwMSA5MC40OTI5IDEzOC4wNTggNjYuMzUgMTA4LjI3NSA2Ni4zNVpNMTA4LjI3NSA4NS44ODQ2Qzg5LjI5NDggODUuODg0NiA3My45MDM2IDEwMS4yNzYgNzMuOTAzNiAxMjAuMjU2QzczLjkwMzYgMTI2LjEwNSA3NS4zNjA4IDEzMS42MTUgNzcuOTQ2NSAxMzYuNDQxTDEyNC40NTkgODkuOTI4NUMxMTkuNjMyIDg3LjM1OTEgMTE0LjEyMyA4NS44ODQ2IDEwOC4yNzUgODUuODg0NlpNNzMuMjAzNiAxMjAuMjU2QzczLjIwMzYgMTAwLjg4OSA4OC45MDgyIDg1LjE4NDYgMTA4LjI3NSA4NS4xODQ2QzExNC40MTIgODUuMTg0NiAxMjAuMTg0IDg2Ljc3NjMgMTI1LjIwNyA4OS41MzczQzEyNS4zMDMgODkuNTkwMyAxMjUuMzY5IDg5LjY4NTcgMTI1LjM4NSA4OS43OTQ3QzEyNS40IDg5LjkwMzcgMTI1LjM2NCA5MC4wMTM2IDEyNS4yODYgOTAuMDkxNUw3OC4xMTA1IDEzNy4yNjdDNzguMDMyNyAxMzcuMzQ1IDc3LjkyMyAxMzcuMzgxIDc3LjgxNDEgMTM3LjM2NkM3Ny43MDUzIDEzNy4zNTEgNzcuNjEgMTM3LjI4NSA3Ny41NTY3IDEzNy4xODlDNzQuNzc1OSAxMzIuMTY0IDczLjIwMzYgMTI2LjM5MiA3My4yMDM2IDEyMC4yNTZaTTEzOC43MzcgMTAzLjE0N0MxMzguODQ2IDEwMy4xNjIgMTM4Ljk0MSAxMDMuMjI4IDEzOC45OTQgMTAzLjMyNEMxNDEuNzc1IDEwOC4zNDkgMTQzLjM0NyAxMTQuMTIxIDE0My4zNDcgMTIwLjI1NkMxNDMuMzQ3IDEzOS42MjQgMTI3LjY0MyAxNTUuMzI4IDEwOC4yNzUgMTU1LjMyOEMxMDIuMTM5IDE1NS4zMjggOTYuMzY3NCAxNTMuNzM3IDkxLjM0MzkgMTUwLjk3NkM5MS4yNDc0IDE1MC45MjMgOTEuMTgxNSAxNTAuODI3IDkxLjE2NiAxNTAuNzE4QzkxLjE1MDUgMTUwLjYwOSA5MS4xODcyIDE1MC40OTkgOTEuMjY1IDE1MC40MjFMMTM4LjQ0IDEwMy4yNDZDMTM4LjUxOCAxMDMuMTY4IDEzOC42MjggMTAzLjEzMiAxMzguNzM3IDEwMy4xNDdaTTkyLjA5MiAxNTAuNTg0Qzk2LjkxODkgMTUzLjE1NCAxMDIuNDI4IDE1NC42MjggMTA4LjI3NSAxNTQuNjI4QzEyNy4yNTYgMTU0LjYyOCAxNDIuNjQ3IDEzOS4yMzcgMTQyLjY0NyAxMjAuMjU2QzE0Mi42NDcgMTE0LjQwOCAxNDEuMTkgMTA4Ljg5OCAxMzguNjA0IDEwNC4wNzJMOTIuMDkyIDE1MC41ODRaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIwMy41MzcgNzguNzg4MUMyMDMuNTU3IDc4LjkyOTIgMjAzLjQ5IDc5LjA2ODIgMjAzLjM2NiA3OS4xMzk2TDE3NC43OTkgOTUuNzAzM0MxNzQuNjMxIDk1LjgwMDIgMTc0LjQxNyA5NS43NDMzIDE3NC4zMiA5NS41NzZDMTc0LjIyMyA5NS40MDg4IDE3NC4yOCA5NS4xOTQ2IDE3NC40NDcgOTUuMDk3N0wyMDIuMjcgNzguOTY2M0wxNzEuODg2IDcxLjMzMzZDMTcxLjc4MiA3MS4zMDc1IDE3MS42OTYgNzEuMjM1NCAxNzEuNjUyIDcxLjEzNzhDMTcxLjYwOCA3MS4wNDAyIDE3MS42MTEgNzAuOTI3OSAxNzEuNjYxIDcwLjgzMjlMMTg3LjgxMyAzOS43MjUxTDE1Ni4xOCA1NS41NzU4QzE1Ni4wOTMgNTUuNjE5OCAxNTUuOTkgNTUuNjI0OSAxNTUuODk5IDU1LjU4OThDMTU1LjgwNyA1NS41NTQ2IDE1NS43MzQgNTUuNDgyNiAxNTUuNjk4IDU1LjM5MTJMMTQ1LjQ4MiAyOS40NzU2TDEzNy4zMjcgNTguMzE2MUMxMzcuMjc0IDU4LjUwMjEgMTM3LjA4MSA1OC42MTAyIDEzNi44OTUgNTguNTU3NkMxMzYuNzA5IDU4LjUwNSAxMzYuNjAxIDU4LjMxMTYgMTM2LjY1MyA1OC4xMjU2TDE0NS4wOTEgMjguMjg3NEMxNDUuMTMyIDI4LjE0MjkgMTQ1LjI2IDI4LjA0MDYgMTQ1LjQxIDI4LjAzMzFDMTQ1LjU2IDI4LjAyNTYgMTQ1LjY5OCAyOC4xMTQ2IDE0NS43NTMgMjguMjU0M0wxNTYuMjA5IDU0Ljc3ODVMMTg4LjQ2NCAzOC42MTU5QzE4OC42IDM4LjU0OCAxODguNzY0IDM4LjU3NTEgMTg4Ljg3IDM4LjY4MzFDMTg4Ljk3NyAzOC43OTEyIDE4OS4wMDEgMzguOTU1NSAxODguOTMxIDM5LjA5MDFMMTcyLjQ4NiA3MC43NjI2TDIwMy4yNzYgNzguNDk3NEMyMDMuNDE0IDc4LjUzMjEgMjAzLjUxOCA3OC42NDcxIDIwMy41MzcgNzguNzg4MVoiIGZpbGw9IiNGMkYyRjIiLz4KPC9zdmc+Cg=="
+        media="(prefers-color-scheme: dark)"
+        alt="">
+      <img class="illustration"
+        src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjI0IiBoZWlnaHQ9IjIyNCIgdmlld0JveD0iMCAwIDIyNCAyMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik00MC45NjYgMTc2LjE2MUM5LjIxMDI1IDE1My45MDMgOC42MDEzNCAxMDcuODg5IDI4LjIyNTEgNzkuNzEzQzQ3Ljg0ODkgNTEuNTQ1MSA4OC4zMDY3IDQwLjYyODYgMTIwLjA2MiA2Mi44OTQxQzE1MS44MTggODUuMTUxOSAxNjIuODQ4IDEyNy40NTggMTQzLjIyNCAxNTUuNjM0QzEyMy42IDE4My44MDkgNzIuNzE0IDE5OC40MjYgNDAuOTY2IDE3Ni4xNjhWMTc2LjE2MVoiIGZpbGw9IiNGMkYyRjIiLz4KPHBhdGggZD0iTTE2NyAxNjhDMTc2Ljk0MSAxNjggMTg1IDE2MC4xNjUgMTg1IDE1MC41QzE4NSAxNDAuODM1IDE3Ni45NDEgMTMzIDE2NyAxMzNDMTU3LjA1OSAxMzMgMTQ5IDE0MC44MzUgMTQ5IDE1MC41QzE0OSAxNjAuMTY1IDE1Ny4wNTkgMTY4IDE2NyAxNjhaIiBmaWxsPSIjRjJGMkYyIi8+CjxwYXRoIGQ9Ik0xMDguMjc1IDY2Qzc4LjI5OTYgNjYgNTQgOTAuMjk5NiA1NCAxMjAuMjc1QzU0IDE1MC4yNTEgNzguMjk5NiAxNzQuNTUxIDEwOC4yNzUgMTc0LjU1MUMxMzguMjUxIDE3NC41NTEgMTYyLjU1MSAxNTAuMjUxIDE2Mi41NTEgMTIwLjI3NUMxNjIuNTUxIDkwLjI5OTYgMTM4LjI1MSA2NiAxMDguMjc1IDY2Wk0xMDguMjc1IDg1LjUzNDZDMTE0LjM1IDg1LjUzNDYgMTIwLjA2NSA4Ny4xMTAzIDEyNS4wMzggODkuODQ0TDc3Ljg2MyAxMzcuMDE5Qzc1LjExMDMgMTMyLjA0NiA3My41NTM2IDEyNi4zMzEgNzMuNTUzNiAxMjAuMjU2QzczLjU1MzYgMTAxLjA4MyA4OS4xMDE1IDg1LjUzNDYgMTA4LjI3NSA4NS41MzQ2Wk0xMDguMjc1IDE1NC45NzhDMTAyLjIwMSAxNTQuOTc4IDk2LjQ4NjMgMTUzLjQwMyA5MS41MTI1IDE1MC42NjlMMTM4LjY4OCAxMDMuNDk0QzE0MS40NDEgMTA4LjQ2NyAxNDIuOTk3IDExNC4xODIgMTQyLjk5NyAxMjAuMjU2QzE0Mi45OTcgMTM5LjQzIDEyNy40NDkgMTU0Ljk3OCAxMDguMjc1IDE1NC45NzhaIiBmaWxsPSIjMUI2RUYzIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTMuNjUgMTIwLjI3NUM1My42NSA5MC4xMDYzIDc4LjEwNjMgNjUuNjUgMTA4LjI3NSA2NS42NUMxMzguNDQ1IDY1LjY1IDE2Mi45MDEgOTAuMTA2MyAxNjIuOTAxIDEyMC4yNzVDMTYyLjkwMSAxNTAuNDQ1IDEzOC40NDUgMTc0LjkwMSAxMDguMjc1IDE3NC45MDFDNzguMTA2MyAxNzQuOTAxIDUzLjY1IDE1MC40NDUgNTMuNjUgMTIwLjI3NVpNMTA4LjI3NSA2Ni4zNUM3OC40OTI5IDY2LjM1IDU0LjM1IDkwLjQ5MjkgNTQuMzUgMTIwLjI3NUM1NC4zNSAxNTAuMDU4IDc4LjQ5MjkgMTc0LjIwMSAxMDguMjc1IDE3NC4yMDFDMTM4LjA1OCAxNzQuMjAxIDE2Mi4yMDEgMTUwLjA1OCAxNjIuMjAxIDEyMC4yNzVDMTYyLjIwMSA5MC40OTI5IDEzOC4wNTggNjYuMzUgMTA4LjI3NSA2Ni4zNVpNMTA4LjI3NSA4NS44ODQ2Qzg5LjI5NDggODUuODg0NiA3My45MDM2IDEwMS4yNzYgNzMuOTAzNiAxMjAuMjU2QzczLjkwMzYgMTI2LjEwNSA3NS4zNjA4IDEzMS42MTUgNzcuOTQ2NSAxMzYuNDQxTDEyNC40NTkgODkuOTI4NUMxMTkuNjMyIDg3LjM1OTEgMTE0LjEyMyA4NS44ODQ2IDEwOC4yNzUgODUuODg0NlpNNzMuMjAzNiAxMjAuMjU2QzczLjIwMzYgMTAwLjg4OSA4OC45MDgyIDg1LjE4NDYgMTA4LjI3NSA4NS4xODQ2QzExNC40MTIgODUuMTg0NiAxMjAuMTg0IDg2Ljc3NjMgMTI1LjIwNyA4OS41MzczQzEyNS4zMDMgODkuNTkwMyAxMjUuMzY5IDg5LjY4NTcgMTI1LjM4NSA4OS43OTQ3QzEyNS40IDg5LjkwMzcgMTI1LjM2NCA5MC4wMTM2IDEyNS4yODYgOTAuMDkxNUw3OC4xMTA0IDEzNy4yNjdDNzguMDMyNyAxMzcuMzQ1IDc3LjkyMyAxMzcuMzgxIDc3LjgxNDEgMTM3LjM2NkM3Ny43MDUzIDEzNy4zNTEgNzcuNjA5OSAxMzcuMjg1IDc3LjU1NjcgMTM3LjE4OUM3NC43NzU5IDEzMi4xNjQgNzMuMjAzNiAxMjYuMzkyIDczLjIwMzYgMTIwLjI1NlpNMTM4LjczNyAxMDMuMTQ3QzEzOC44NDYgMTAzLjE2MiAxMzguOTQxIDEwMy4yMjggMTM4Ljk5NCAxMDMuMzI0QzE0MS43NzUgMTA4LjM0OSAxNDMuMzQ3IDExNC4xMjEgMTQzLjM0NyAxMjAuMjU2QzE0My4zNDcgMTM5LjYyNCAxMjcuNjQzIDE1NS4zMjggMTA4LjI3NSAxNTUuMzI4QzEwMi4xMzkgMTU1LjMyOCA5Ni4zNjczIDE1My43MzcgOTEuMzQzOSAxNTAuOTc2QzkxLjI0NzQgMTUwLjkyMyA5MS4xODE1IDE1MC44MjcgOTEuMTY2IDE1MC43MThDOTEuMTUwNSAxNTAuNjA5IDkxLjE4NzEgMTUwLjQ5OSA5MS4yNjUgMTUwLjQyMUwxMzguNDQgMTAzLjI0NkMxMzguNTE4IDEwMy4xNjggMTM4LjYyOCAxMDMuMTMyIDEzOC43MzcgMTAzLjE0N1pNOTIuMDkxOSAxNTAuNTg0Qzk2LjkxODkgMTUzLjE1NCAxMDIuNDI4IDE1NC42MjggMTA4LjI3NSAxNTQuNjI4QzEyNy4yNTYgMTU0LjYyOCAxNDIuNjQ3IDEzOS4yMzcgMTQyLjY0NyAxMjAuMjU2QzE0Mi42NDcgMTE0LjQwOCAxNDEuMTkgMTA4Ljg5OCAxMzguNjA0IDEwNC4wNzJMOTIuMDkxOSAxNTAuNTg0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMDMuNTM3IDc4Ljc4ODFDMjAzLjU1NyA3OC45MjkyIDIwMy40OSA3OS4wNjgyIDIwMy4zNjYgNzkuMTM5NkwxNzQuNzk5IDk1LjcwMzNDMTc0LjYzMSA5NS44MDAyIDE3NC40MTcgOTUuNzQzMyAxNzQuMzIgOTUuNTc2QzE3NC4yMjMgOTUuNDA4OCAxNzQuMjggOTUuMTk0NiAxNzQuNDQ3IDk1LjA5NzdMMjAyLjI3IDc4Ljk2NjNMMTcxLjg4NiA3MS4zMzM2QzE3MS43ODIgNzEuMzA3NSAxNzEuNjk2IDcxLjIzNTQgMTcxLjY1MiA3MS4xMzc4QzE3MS42MDggNzEuMDQwMiAxNzEuNjExIDcwLjkyNzkgMTcxLjY2MSA3MC44MzI5TDE4Ny44MTMgMzkuNzI1MUwxNTYuMTggNTUuNTc1OEMxNTYuMDkzIDU1LjYxOTggMTU1Ljk5IDU1LjYyNDkgMTU1Ljg5OSA1NS41ODk4QzE1NS44MDcgNTUuNTU0NiAxNTUuNzM0IDU1LjQ4MjYgMTU1LjY5OCA1NS4zOTEyTDE0NS40ODIgMjkuNDc1NkwxMzcuMzI3IDU4LjMxNjFDMTM3LjI3NCA1OC41MDIxIDEzNy4wODEgNTguNjEwMiAxMzYuODk1IDU4LjU1NzZDMTM2LjcwOSA1OC41MDUgMTM2LjYwMSA1OC4zMTE2IDEzNi42NTMgNTguMTI1NkwxNDUuMDkxIDI4LjI4NzRDMTQ1LjEzMiAyOC4xNDI5IDE0NS4yNiAyOC4wNDA2IDE0NS40MSAyOC4wMzMxQzE0NS41NiAyOC4wMjU2IDE0NS42OTggMjguMTE0NiAxNDUuNzUzIDI4LjI1NDNMMTU2LjIwOSA1NC43Nzg1TDE4OC40NjQgMzguNjE1OUMxODguNiAzOC41NDggMTg4Ljc2NCAzOC41NzUxIDE4OC44NyAzOC42ODMxQzE4OC45NzcgMzguNzkxMiAxODkuMDAxIDM4Ljk1NTUgMTg4LjkzMSAzOS4wOTAxTDE3Mi40ODYgNzAuNzYyNkwyMDMuMjc2IDc4LjQ5NzRDMjAzLjQxNCA3OC41MzIxIDIwMy41MTggNzguNjQ3MSAyMDMuNTM3IDc4Ljc4ODFaIiBmaWxsPSJibGFjayIvPgo8L3N2Zz4K"
+        alt="">
+    </picture>
+    <div id="main-message">
+      <h1 id="block-page-header" tabindex="-1">Site blocked</h1>
+      <p id="block-page-message" tabindex="-1">Your device&#39;s content filters blocked localhost</p>
+    </div>
+  </div>
+  <div class="button-container">
+    <button id="back-button" class="go-back-button primary-button">
+      Back
+    </button>
+    <button id="learn-more-button" class="learn-more-button secondary-button">
+      Learn more about content filters
+    </button>
+  </div>
+</div>
+</body>
+</html>
+<style>body{font-family: Arial, sans-serif;font-size: 75%}button{font-family: Arial, sans-serif}
+</style><script>// Copyright 2012 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+"use strict";var loadTimeData;class LoadTimeData{constructor(){this.data_=null}set data(value){expect(!this.data_,"Re-setting data.");this.data_=value}valueExists(id){return id in this.data_}getValue(id){expect(this.data_,"No data. Did you remember to include strings.js?");const value=this.data_[id];expect(typeof value!=="undefined","Could not find value for "+id);return value}getString(id){const value=this.getValue(id);expectIsType(id,value,"string");return value}getStringF(id,var_args){const value=this.getString(id);if(!value){return""}const args=Array.prototype.slice.call(arguments);args[0]=value;return this.substituteString.apply(this,args)}substituteString(label,var_args){const varArgs=arguments;return label.replace(/\$(.|$|\n)/g,(function(m){expect(m.match(/\$[$1-9]/),"Unescaped $ found in localized string.");return m==="$$"?"$":varArgs[m[1]]}))}getBoolean(id){const value=this.getValue(id);expectIsType(id,value,"boolean");return value}getInteger(id){const value=this.getValue(id);expectIsType(id,value,"number");expect(value===Math.floor(value),"Number isn't integer: "+value);return value}overrideValues(replacements){expect(typeof replacements==="object","Replacements must be a dictionary object.");for(const key in replacements){this.data_[key]=replacements[key]}}}function expect(condition,message){if(!condition){throw new Error("Unexpected condition on "+document.location.href+": "+message)}}function expectIsType(id,value,type){expect(typeof value===type,"["+value+"] ("+id+") is not a "+type)}expect(!loadTimeData,"should only include this file once");loadTimeData=new LoadTimeData;window.loadTimeData=loadTimeData;console.warn("crbug/1173575, non-JS module files deprecated.");</script><script>loadTimeData.data = {"backButton":"Back","blockPageHeader":"Site blocked","blockPageMessage":"Your device's content filters blocked localhost","blockPageTitle":"Site blocked","fontfamily":"Arial, sans-serif","fontfamilyMd":"Arial, sans-serif","fontsize":"75%","language":"en","learnMore":"Learn more about content filters","textdirection":"ltr"};</script>
